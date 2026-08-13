@@ -7,7 +7,8 @@
   let controlsAdded = false;
 
   function isWatchLaterPage() {
-    return window.location.href.includes('list=WL');
+    const url = new URL(window.location.href);
+    return url.pathname === '/playlist' && url.searchParams.get('list') === 'WL';
   }
 
   function injectStyles() {
